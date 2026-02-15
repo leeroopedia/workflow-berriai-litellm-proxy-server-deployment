@@ -1,0 +1,29 @@
+# Basic LiteLLM Proxy Configuration
+# This is a minimal config to get started with the proxy server.
+
+model_list:
+  # OpenAI GPT-4o
+  - model_name: gpt-4o
+    litellm_params:
+      model: openai/gpt-4o
+      api_key: os.environ/OPENAI_API_KEY
+
+  # OpenAI GPT-4o-mini (cost-effective)
+  - model_name: gpt-4o-mini
+    litellm_params:
+      model: openai/gpt-4o-mini
+      api_key: os.environ/OPENAI_API_KEY
+
+  # OpenAI Embeddings
+  - model_name: text-embedding-3-small
+    litellm_params:
+      model: openai/text-embedding-3-small
+      api_key: os.environ/OPENAI_API_KEY
+
+general_settings:
+  master_key: sk-1234  # Change this in production!
+  store_model_in_db: false
+
+litellm_settings:
+  drop_params: true
+  set_verbose: false
